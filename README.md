@@ -4,25 +4,22 @@ Web-based presentation: **How to Start a Business Using Only AI** — scrollable
 
 ## Run locally
 
-Open `index.html` in a browser, or serve the folder:
+**Easiest:** Double-click `run.bat` in this folder (Windows). Then open **http://localhost:8081** in your browser.
 
-```bash
-# Python
-python -m http.server 8080
+**Or in a terminal** (from this folder):
 
-# Node (npx)
-npx serve .
+```
+python -m http.server 8081
 ```
 
-Then go to `http://localhost:8080` (or the URL shown).
+Then open http://localhost:8081
 
 ## Controls
 
 - **Next slide:** → / Page Down / Space / click right side of slide  
 - **Previous slide:** ← / Page Up / click left side of slide  
 - **First / Last:** Home / End  
-- **PDF:** Click **PDF** → use browser **Print** → “Save as PDF” (or Print to PDF).  
-- **PPT:** Click **PPT** → downloads a `.pptx` file (title + body text per slide; dark theme).
+- **PDF:** Click **PDF** then use browser Print → Save as PDF.
 
 ## Files
 

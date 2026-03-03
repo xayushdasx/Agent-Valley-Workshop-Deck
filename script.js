@@ -3,7 +3,6 @@
 
   const container = document.getElementById('sections');
   const btnPdf = document.getElementById('btnPdf');
-  const btnPpt = document.getElementById('btnPpt');
 
   if (typeof SECTIONS === 'undefined') return;
 
@@ -51,65 +50,7 @@
     window.print();
   }
 
-  function downloadPpt() {
-    if (typeof PptxGenJS === 'undefined') {
-      alert('PPT library not loaded. Check your connection.');
-      return;
-    }
-    const pptx = new PptxGenJS();
-    pptx.defineLayout({ name: 'CUSTOM', width: 10, height: 5.625 });
-    pptx.layout = 'CUSTOM';
-    pptx.author = 'Agent Valley';
-    pptx.title = 'How to Start a Business Using Only AI';
-
-    const darkBg = '0A0A0E';
-    const accent = '00D4AA';
-    const textColor = 'E4E4E9';
-    const mutedColor = '7A7A86';
-
-    function stripHtml(html) {
-      if (!html) return '';
-      const div = document.createElement('div');
-      div.innerHTML = html;
-      return div.textContent.replace(/\s+/g, ' ').trim();
-    }
-
-    SECTIONS.forEach(function (slide, i) {
-      const s = pptx.addSlide();
-      s.background = { color: darkBg };
-      const title = slide.title || '';
-      const body = stripHtml(slide.body || '') + (slide.subtitle ? ' ' + slide.subtitle : '');
-      const lines = body.slice(0, 800).split(/(?=.{1,80}\s)/).slice(0, 12).join('\n');
-      s.addText(title, {
-        x: 0.5, y: 0.4, w: 9, h: 1.2,
-        fontSize: 22,
-        bold: true,
-        color: textColor,
-        fontFace: 'Arial',
-        breakLine: true
-      });
-      if (lines) {
-        s.addText(lines, {
-          x: 0.5, y: 1.8, w: 9, h: 3,
-          fontSize: 12,
-          color: mutedColor,
-          fontFace: 'Arial',
-          breakLine: true
-        });
-      }
-      s.addText((i + 1) + ' / ' + SECTIONS.length, {
-        x: 9, y: 5.2, w: 0.8, h: 0.3,
-        fontSize: 10,
-        color: accent,
-        align: 'right'
-      });
-    });
-
-    pptx.writeFile({ fileName: 'Agent-Valley-Workshop-How-to-Start-a-Business-Using-Only-AI.pptx' });
-  }
-
   if (btnPdf) btnPdf.addEventListener('click', downloadPdf);
-  if (btnPpt) btnPpt.addEventListener('click', downloadPpt);
 
   render();
 

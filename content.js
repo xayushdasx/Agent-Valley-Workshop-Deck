@@ -510,7 +510,6 @@ Sound like a person, not a pitch deck."</p>`,
     title: 'Content as a customer magnet',
     body: `<p><strong>Build in public:</strong> Week 1 "I'm starting…" → Week 2 "First client…" → Week 3 "Behind the scenes" → Week 4 "First month revenue: ₹X."</p>
     <p>Repurpose one post → LinkedIn, thread, carousel, short, status. Claude does the conversions in 15 minutes.</p>`,
-    image: 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=800&q=80'
   },
   {
     id: 'case4',
@@ -548,8 +547,7 @@ Sound like a person, not a pitch deck."</p>`,
     title: 'Two types of people watch this',
     body: `<p>Those who close the tab, feel inspired for 20 minutes, and forget.</p>
     <p><strong class="accent">And those who open Claude right now and start building.</strong></p>
-    <p class="cta-line">Which one are you?</p>
-    <p class="meta">Agent Valley, with logo, social links, community access, and contact details for Uttam.</p>`,
+    <p class="cta-line">Which one are you?</p>`,
     image: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=900&q=85'
   }
 ];
